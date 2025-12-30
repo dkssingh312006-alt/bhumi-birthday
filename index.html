@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Bhumi 💜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+  background:radial-gradient(circle at top right,#a855f7,#581c87,#1e1b4b);
+  color:#fff;
+  overflow-x:hidden;
+  text-align:center;
+}
+
+/* container */
+.container{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:40px 16px;
+}
+
+/* heading */
+h1{
+  font-size:3.2rem;
+  background:linear-gradient(90deg,#e9d5ff,#fbcfe8,#e9d5ff);
+  background-size:200% 200%;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:gradient 6s linear infinite;
+}
+@keyframes gradient{
+  0%{background-position:0%}
+  100%{background-position:200%}
+}
+h2{
+  font-size:3.8rem;
+  margin-top:10px;
+  text-shadow:0 0 30px rgba(236,72,153,.8);
+}
+.subtitle{
+  color:#e9d5ff;
+  margin-top:12px;
+}
+
+/* stars */
+.star{
+  position:fixed;
+  width:4px;height:4px;
+  background:white;
+  border-radius:50%;
+  opacity:.7;
+  animation:float 6s infinite ease-in-out;
+}
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+  100%{transform:translateY(0)}
+}
+
+/* cake */
+.cake{
+  margin:50px 0;
+  padding:30px;
+  border-radius:20px;
+  background:linear-gradient(180deg,#c084fc,#9333ea);
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.candles{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+}
+.candle{
+  width:18px;
+  height:70px;
+  background:linear-gradient(#f9a8d4,#ec4899);
+  border-radius:6px;
+  position:relative;
+}
+.flame{
+  position:absolute;
+  top:-22px;
+  left:50%;
+  transform:translateX(-50%);
+  width:14px;
+  height:22px;
+  background:radial-gradient(circle,#fde047,#f97316);
+  border-radius:50%;
+  animation:flicker 1s infinite;
+}
+@keyframes flicker{
+  0%{transform:translateX(-50%) scale(1)}
+  50%{transform:translateX(-50%) scale(.85)}
+  100%{transform:translateX(-50%) scale(1)}
+}
+.flame.fade-out{
+  animation:flameOut 1.5s forwards;
+}
+@keyframes flameOut{
+  to{opacity:0;transform:translateX(-50%) scale(0)}
+}
+.blow-btn{
+  margin-top:25px;
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(90deg,#9333ea,#ec4899);
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* glow */
+.cinematic-glow{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,rgba(236,72,153,.35),transparent 70%);
+  animation:glowPulse 2.5s forwards;
+  pointer-events:none;
+}
+@keyframes glowPulse{
+  0%{opacity:0}
+  30%{opacity:1}
+  100%{opacity:0}
+}
+
+/* quotes */
+.quote-box{
+  margin-top:40px;
+  max-width:450px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+  padding:28px;
+  border-radius:22px;
+  min-height:160px;
+}
+.quote-line{
+  opacity:0;
+  transform:translateY(15px);
+  animation:quoteIn 1.2s forwards;
+}
+@keyframes quoteIn{
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* surprise */
+.surprise-btn{
+  display:none;
+  margin-top:30px;
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(90deg,#ec4899,#f472b6);
+  color:#fff;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+/* modal */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+}
+.modal-content{
+  background:linear-gradient(180deg,#581c87,#831843);
+  padding:35px;
+  border-radius:22px;
+  max-width:420px;
+}
+.close{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ec4899;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* petals */
+.petal{
+  position:fixed;
+  top:-10px;
+  width:12px;
+  height:12px;
+  background:pink;
+  border-radius:50% 50% 50% 0;
+  transform:rotate(45deg);
+  animation:petalFall linear forwards;
+}
+@keyframes petalFall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<40;i++){
+  let s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*5+'s';
+  document.body.appendChild(s);
+}
+</script>
+
+<div class="container">
+  <h1>Happy Birthday</h1>
+  <h2>Bhumi</h2>
+  <p class="subtitle">Make a wish and blow the candles 💜</p>
+
+  <div class="cake">
+    <div class="candles" id="candles"></div>
+    <button class="blow-btn" onclick="blow()">Blow the Candles 🌬️</button>
+  </div>
+
+  <div class="quote-box">
+    <p id="quoteText"></p>
+  </div>
+
+  <button class="surprise-btn" onclick="openModal()">🎁 Click for a Surprise</button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2>💜 Happy Birthday Bhumi 💜</h2>
+    <p style="margin-top:15px">
+      On 11th October 2025, I didn’t just propose to you — I chose you.  
+      Your laugh, your madness, your love… and I’ll keep choosing you every day.  
+      So tell me, will you always be mine? 💍✨
+    </p>
+    <button class="close" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+const candleBox=document.getElementById('candles');
+const flames=[];
+for(let i=0;i<5;i++){
+  let c=document.createElement('div');
+  c.className='candle';
+  let f=document.createElement('div');
+  f.className='flame';
+  c.appendChild(f);
+  candleBox.appendChild(c);
+  flames.push(f);
+}
+
+const quotes=[
+"You don’t just walk into my life — you arrive, and suddenly everything feels right.",
+"Your smile has a dangerous habit of stealing my focus.",
+"Some people are easy to love… you’re impossible not to.",
+"And then there’s this truth I can’t hide anymore…",
+"On 11th October 2025, I chose you — today, tomorrow, always. 💜"
+];
+
+let qi=0;
+const qt=document.getElementById('quoteText');
+const sb=document.querySelector('.surprise-btn');
+let blossomInterval=null;
+
+function blow(){
+  flames.forEach((f,i)=>setTimeout(()=>f.classList.add('fade-out'),i*250));
+  let glow=document.createElement('div');
+  glow.className='cinematic-glow';
+  document.body.appendChild(glow);
+  setTimeout(()=>glow.remove(),2500);
+
+  setTimeout(()=>{
+    showQuotes();
+    blossomInterval=setInterval(cherryCheer,3000);
+  },2000);
+}
+
+function showQuotes(){
+  qt.className='quote-line';
+  qt.textContent=quotes[qi++];
+  if(qi<quotes.length){
+    setTimeout(showQuotes,5000);
+  }else{
+    setTimeout(()=>sb.style.display='inline-block',5000);
+  }
+}
+
+function cherryCheer(){
+  for(let i=0;i<15;i++){
+    let p=document.createElement('div');
+    p.className='petal';
+    p.style.left=Math.random()*100+'%';
+    p.style.background=['#fbcfe8','#f9a8d4','#f472b6'][Math.floor(Math.random()*3)];
+    p.style.animationDuration=4+Math.random()*2+'s';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),7000);
+  }
+}
+
+function openModal(){document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+</script>
+
+</body>
+</html>
